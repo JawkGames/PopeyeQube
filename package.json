@@ -1,0 +1,24 @@
+{
+  "name": "popeye-qube",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=web/main.js",
+    "test": "node --test tools/*.test.mjs",
+    "check": "node tools/smoke.mjs",
+    "cap:sync": "npm run build && cap sync"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "@capacitor/core": "8.0.0",
+    "@capacitor/android": "8.0.0",
+    "@capacitor/ios": "8.0.0",
+    "@capacitor-community/admob": "8.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@capacitor/cli": "8.0.0",
+    "playwright-core": "1.56.0"
+  }
+}
