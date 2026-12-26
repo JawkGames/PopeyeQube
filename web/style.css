@@ -6,3 +6,13 @@
 @media(min-width:760px){#controls{left:calc(50% - 245px);right:calc(50% - 245px)}#hud{left:calc(50% - 253px);right:calc(50% - 253px);border-radius:22px}#screen .panel{max-height:95vh}.cover{max-height:170px}}@media(max-height:620px){.panel{padding:13px}.cover{height:100px}.brand{font-size:34px}.desc{margin:5px 0;font-size:12px}.button{padding:7px;margin-top:6px}#pad{grid-template-columns:repeat(2,46px);gap:5px}#pad button{height:44px;font-size:24px}#power{height:64px;width:72px}}
 
 #pad svg{width:34px;height:34px;display:block;margin:auto;filter:drop-shadow(0 2px 1px #17324788)}
+
+/* Jawk Games: existing cover, progress-driven colour reveal, browser-only fullscreen. */
+#jawk-loading-cover{position:relative;width:min(88vw,430px);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border:1px solid #fff2c799;border-radius:18px;background:#182d3d;--load:0%}
+#jawk-loading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#jawk-loading-cover .mono{filter:grayscale(1)}#jawk-loading-cover .colour{clip-path:inset(0 calc(100% - var(--load)) 0 0)}
+#jawk-fullscreen{position:fixed;z-index:8;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:44px;height:44px;border-radius:12px;border:1px solid #e7e8d3a8;background:linear-gradient(#527e84,#173d54);color:#fff3d8;font-size:28px;line-height:1;box-shadow:0 3px 8px #102b435c;touch-action:manipulation}
+#jawk-fullscreen[aria-pressed="true"]{background:linear-gradient(#527e84,#28745c)}
+#jawk-fullscreen:focus-visible{outline:2px solid #fff8ad;outline-offset:2px}
+.jawk-native #jawk-fullscreen{display:none!important}
+.jawk-language-list{display:grid;gap:9px}.jawk-language-list button{min-height:44px}

@@ -24,3 +24,9 @@ Controls: Arrow Down/Right/Left/Up or C/E/Z/Q for SE/NE/SW/NW, mobile diagonal a
 Native preparation: `npx cap sync`. For development, use official AdMob test IDs/test devices only, never click production ads. The web build does not show real ads. Native device FPS, actual ad fill and iOS signing/upload are not verified. No AAB or store submission is generated automatically. Territorial rights, platform and trademark declarations must be verified before publication. Original artwork, levels and mechanics; the 1929 sailor is the public-domain version in the US only as applicable, no commercial retro game's exact art/levels/music.
 
 Store art: generated original icon and feature illustration, resized to required dimensions. Gameplay screenshots from actual playable levels; illustrations are not gameplay screenshots.
+
+## Jawk Games — UI / ses ve AAB öncesi kontrol
+- Mevcut kapak yükleme ilerledikçe soldan sağa renklenir. Web: sağ üst tam ekran / O; destekleyen tarayıcıda portre kilidi. Native: sistem çubukları gizlenir, iOS ana ekran çizgisi otomatik gizlenir.
+- Ses ayarı: müzik + efekt → yalnız efekt → sessiz → ilk durum. Seçim kayıtlıdır. Arka plana geçince, odak kaybolunca veya tam ekran reklamdayken ses üretilmez.
+- **AAB almadan önce** tüm oyun içi arayüz, öğretici, mesaj ve açıklamalar şu 16 dile çevrilip test edilecek: en-US, tr-TR, es-ES, fr-FR, de-DE, pt-BR, ru-RU, id, vi, ja-JP, zh-CN, ko-KR, hi-IN, ar, bn-BD, ur. Bu güncellemede çeviri yapılmadı. Dil seçimi açılır liste; mevcut İngilizce/Türkçe korunur. Popeye adı değişmez.
+- Sesler mevcut projedeki özgün prosedürel efekt ve müzik kodudur (`src/audio.js`); yeni ses/görsel varlığı eklenmedi. Mağaza yayını veya AAB işlemi yapılmadı.

@@ -47,3 +47,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 }
+
+
+// Game-only immersive controller. iOS retains control of emergency/system gestures.
+final class JawkGameViewController: CAPBridgeViewController {
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        NotificationCenter.default.addObserver(self, selector: #selector(gameInactive), name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(gameActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+    @objc private func gameInactive() { bridge?.triggerWindowJSEvent(eventName: "jawk-app-inactive") }
+    @objc private func gameActive() { bridge?.triggerWindowJSEvent(eventName: "jawk-app-active") }
+    deinit { NotificationCenter.default.removeObserver(self) }
+}

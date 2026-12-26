@@ -6,7 +6,7 @@ const cache = new Map();
 export const head = {};
 
 export async function loadModels(base, step = () => {}) {
-  const get = async (f) => { const r = await fetch(base + f); const b = await r.arrayBuffer(); step(); return b; };
+  const get = async (f) => { const r = await fetch(base + f); if (!r.ok) throw new Error("Could not load "+f); const b = await r.arrayBuffer(); step(); return b; };
   const [bin, glb] = await Promise.all([get("models.bin"), get("popeye-kafa.glb")]);
   const n = new Uint32Array(bin, 0, 2)[1];
   dir = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n)));
